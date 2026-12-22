@@ -440,6 +440,15 @@ Do you still want to continue?</value>
   <data name="FansAndPower" xml:space="preserve">
     <value>Fans and Power</value>
   </data>
+  <data name="PBO" xml:space="preserve">
+    <value>Precision Boost Overdrive</value>
+  </data>
+  <data name="PBOScalar" xml:space="preserve">
+    <value>PBO Scalar</value>
+  </data>
+  <data name="PBOTooltip" xml:space="preserve">
+    <value>Raises the reliability (FIT) limit so the CPU can hold higher boost voltage and clocks. 1.0x is AMD default. Higher values mean more heat and faster silicon aging.</value>
+  </data>
   <data name="FanSpeed" xml:space="preserve">
     <value>Fan</value>
   </data>

@@ -84,12 +84,19 @@ namespace GHelper
             labelLeftUViGPU = new Label();
             trackUViGPU = new RTrackBar();
             panelUV = new Panel();
+            panelPBO = new Panel();
             labelUV = new Label();
+            labelPBO = new Label();
             labelLeftUV = new Label();
+            labelLeftPBO = new Label();
             trackUV = new RTrackBar();
+            trackPBO = new RTrackBar();
             panelTitleAdvanced = new Panel();
+            panelTitlePBO = new Panel();
             pictureUV = new PictureBox();
+            picturePBO = new PictureBox();
             labelTitleUV = new Label();
+            labelTitlePBO = new Label();
             panelTemperature = new Panel();
             labelTemp = new Label();
             labelLeftTemp = new Label();
@@ -198,9 +205,13 @@ namespace GHelper
             panelUViGPU.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trackUViGPU).BeginInit();
             panelUV.SuspendLayout();
+            panelPBO.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trackUV).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)trackPBO).BeginInit();
             panelTitleAdvanced.SuspendLayout();
+            panelTitlePBO.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureUV).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picturePBO).BeginInit();
             panelTemperature.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trackTemp).BeginInit();
             panelTitleTemp.SuspendLayout();
@@ -861,6 +872,89 @@ namespace GHelper
             trackUViGPU.TickFrequency = 5;
             trackUViGPU.TickStyle = TickStyle.TopLeft;
             // 
+            // panelTitlePBO
+            // 
+            panelTitlePBO.Controls.Add(picturePBO);
+            panelTitlePBO.Controls.Add(labelTitlePBO);
+            panelTitlePBO.Dock = DockStyle.Top;
+            panelTitlePBO.Location = new Point(0, 294);
+            panelTitlePBO.Name = "panelTitlePBO";
+            panelTitlePBO.Size = new Size(520, 66);
+            panelTitlePBO.TabIndex = 4;
+            // 
+            // picturePBO
+            // 
+            picturePBO.BackgroundImage = Properties.Resources.icons8_rocket_32;
+            picturePBO.BackgroundImageLayout = ImageLayout.Zoom;
+            picturePBO.InitialImage = null;
+            picturePBO.Location = new Point(10, 18);
+            picturePBO.Margin = new Padding(4, 2, 4, 10);
+            picturePBO.Name = "picturePBO";
+            picturePBO.Size = new Size(32, 32);
+            picturePBO.TabIndex = 48;
+            picturePBO.TabStop = false;
+            // 
+            // labelTitlePBO
+            // 
+            labelTitlePBO.AutoSize = true;
+            labelTitlePBO.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            labelTitlePBO.Location = new Point(43, 17);
+            labelTitlePBO.Margin = new Padding(4, 0, 4, 0);
+            labelTitlePBO.Name = "labelTitlePBO";
+            labelTitlePBO.Size = new Size(166, 32);
+            labelTitlePBO.TabIndex = 47;
+            labelTitlePBO.Text = "Precision Boost Overdrive";
+            // 
+            // panelPBO
+            // 
+            panelPBO.AutoSize = true;
+            panelPBO.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            panelPBO.Controls.Add(labelPBO);
+            panelPBO.Controls.Add(labelLeftPBO);
+            panelPBO.Controls.Add(trackPBO);
+            panelPBO.Dock = DockStyle.Top;
+            panelPBO.Location = new Point(0, 360);
+            panelPBO.Margin = new Padding(4);
+            panelPBO.MaximumSize = new Size(0, 124);
+            panelPBO.Name = "panelPBO";
+            panelPBO.Size = new Size(520, 124);
+            panelPBO.TabIndex = 5;
+            // 
+            // labelPBO
+            // 
+            labelPBO.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            labelPBO.Location = new Point(347, 13);
+            labelPBO.Margin = new Padding(4, 0, 4, 0);
+            labelPBO.Name = "labelPBO";
+            labelPBO.Size = new Size(148, 32);
+            labelPBO.TabIndex = 13;
+            labelPBO.Text = "1.0x";
+            labelPBO.TextAlign = ContentAlignment.TopRight;
+            // 
+            // labelLeftPBO
+            // 
+            labelLeftPBO.AutoSize = true;
+            labelLeftPBO.Location = new Point(10, 10);
+            labelLeftPBO.Margin = new Padding(4, 0, 4, 0);
+            labelLeftPBO.Name = "labelLeftPBO";
+            labelLeftPBO.Size = new Size(130, 32);
+            labelLeftPBO.TabIndex = 12;
+            labelLeftPBO.Text = "PBO Scalar";
+            // 
+            // trackPBO
+            // 
+            trackPBO.Location = new Point(6, 48);
+            trackPBO.Margin = new Padding(4, 2, 4, 2);
+            trackPBO.Maximum = 8;
+            trackPBO.Minimum = 2;
+            trackPBO.Name = "trackPBO";
+            trackPBO.Size = new Size(508, 90);
+            trackPBO.TabIndex = 11;
+            trackPBO.LargeChange = 1;
+            trackPBO.TickFrequency = 1;
+            trackPBO.TickStyle = TickStyle.TopLeft;
+            trackPBO.Value = 2;
+            // 
             // panelUV
             // 
             panelUV.AutoSize = true;
@@ -1034,6 +1128,8 @@ namespace GHelper
             panelPawnIO.Controls.Add(panelAdvancedAlways);
             panelPawnIO.Controls.Add(panelAdvancedApply);
             panelPawnIO.Controls.Add(labelRisky);
+            panelPawnIO.Controls.Add(panelPBO);
+            panelPawnIO.Controls.Add(panelTitlePBO);
             panelPawnIO.Controls.Add(panelUViGPU);
             panelPawnIO.Controls.Add(panelUV);
             panelPawnIO.Controls.Add(panelTitleAdvanced);
@@ -2092,11 +2188,17 @@ namespace GHelper
             panelUViGPU.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trackUViGPU).EndInit();
             panelUV.ResumeLayout(false);
+            panelPBO.ResumeLayout(false);
             panelUV.PerformLayout();
+            panelPBO.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trackUV).EndInit();
+            ((System.ComponentModel.ISupportInitialize)trackPBO).EndInit();
             panelTitleAdvanced.ResumeLayout(false);
+            panelTitlePBO.ResumeLayout(false);
             panelTitleAdvanced.PerformLayout();
+            panelTitlePBO.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureUV).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picturePBO).EndInit();
             panelTemperature.ResumeLayout(false);
             panelTemperature.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trackTemp).EndInit();
@@ -2232,11 +2334,17 @@ namespace GHelper
         private RButton buttonRemove;
         private RButton buttonRename;
         private Panel panelUV;
+        private Panel panelPBO;
         private Label labelUV;
+        private Label labelPBO;
         private Label labelLeftUV;
+        private Label labelLeftPBO;
         private RTrackBar trackUV;
+        private RTrackBar trackPBO;
         private PictureBox pictureUV;
+        private PictureBox picturePBO;
         private Label labelTitleUV;
+        private Label labelTitlePBO;
         private RButton buttonApplyAdvanced;
         private Panel panelAdvancedReadLimits;
         private RButton buttonReadLimits;
@@ -2244,6 +2352,7 @@ namespace GHelper
         private Panel panelAdvanced;
         private Panel panelAdvancedApply;
         private Panel panelTitleAdvanced;
+        private Panel panelTitlePBO;
         private Panel panelUViGPU;
         private Label labelUViGPU;
         private Label labelLeftUViGPU;

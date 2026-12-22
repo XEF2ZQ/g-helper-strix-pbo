@@ -35,6 +35,10 @@ namespace PawnIO
         public static int MinTemp    => AppConfig.Get("min_temp",     75);
         public static int DefaultTemp=> AppConfig.Get("max_temp",     96);
 
+        // PBO scalar in hundredths (100 = 1.00x, AMD default). The SMU clamps to its own maximum.
+        public const int DefaultPBO = 100;
+        public static int MaxPBO     => Math.Clamp(AppConfig.Get("max_pbo", 400), DefaultPBO, 1000);
+
         public static bool IsSupportedUV()
             => Name.Contains("RYZEN AI MAX") ||
                Name.Contains("Ryzen AI 9")   ||
@@ -42,6 +46,9 @@ namespace PawnIO
                Name.Contains("4900H")        ||
                Name.Contains("4800H")        ||
                Name.Contains("4600H");
+
+        // Strix Point by name, only used while the SMU itself can't be asked (no admin rights)
+        public static bool IsSupportedPBO() => Name.Contains("Ryzen AI 9 HX 37") || Name.Contains("Ryzen AI 9 365");
 
         public static bool IsSupportedUViGPU() => Name.Contains("6900H");
 

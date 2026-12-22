@@ -208,6 +208,47 @@ namespace PawnIO
             };
         }
 
+        // PBO scalar: multiplier on the FIT (silicon reliability) limit that caps boost voltage.
+        // Reverse engineered from StrixPoint SMU 93.11.0 (B.5D.B.0), other families use different IDs:
+        //   PSMU 0x82  OC capability bits, bit 2 = PBO / Curve Optimizer allowed by fuses
+        //   PSMU 0x3E  set scalar, arg = scalar * 100, clamped by the SMU to the chip maximum (4.00x on HX 370)
+        //   PSMU 0x0F  get scalar as float
+        private const uint PSMU_GET_OC_CAPS    = 0x82;
+        private const uint PSMU_SET_PBO_SCALAR = 0x3E;
+        private const uint PSMU_GET_PBO_SCALAR = 0x0F;
+
+        private bool? _pboSupported;
+
+        public bool IsPboSupported()
+        {
+            if (_cpu != CpuCodeName.StrixPoint) return false;
+            if (_pboSupported is null && SendPsmu(PSMU_GET_OC_CAPS, 0, out uint caps) == SmuStatus.OK)
+                _pboSupported = (caps & 0x4) != 0;
+            return _pboSupported ?? false;
+        }
+
+        // Returns the active scalar in hundredths (100 = 1.00x), or null when it can't be read.
+        public int? GetPboScalar()
+        {
+            if (!IsPboSupported()) return null;
+            if (SendPsmu(PSMU_GET_PBO_SCALAR, 0, out uint raw) != SmuStatus.OK) return null;
+            float scalar = BitConverter.UInt32BitsToSingle(raw);
+            return scalar >= 0 && scalar <= 10 ? (int)MathF.Round(scalar * 100) : null;
+        }
+
+        // The SMU answers OK even when it clamps or ignores the value, so only the readback counts.
+        public SmuStatus SetPboScalar(int scalar, out int? active)
+        {
+            active = null;
+            if (!IsPboSupported()) return SmuStatus.Failed;
+
+            SmuStatus status = SendPsmu(PSMU_SET_PBO_SCALAR, (uint)scalar);
+            active = GetPboScalar();
+
+            if (status != SmuStatus.OK) return status;
+            return active == scalar ? SmuStatus.OK : SmuStatus.Failed;
+        }
+
         public SmuStatus SetThm(int celsius)
         {
             uint v = (uint)celsius;
@@ -474,11 +515,16 @@ namespace PawnIO
             return MailboxRaw(cmdAddr, rspAddr, argAddr, cmd, new[] { arg }, out _);
         }
 
-        private SmuStatus SendPsmu(uint cmd, uint arg)
+        private SmuStatus SendPsmu(uint cmd, uint arg) => SendPsmu(cmd, arg, out _);
+
+        private SmuStatus SendPsmu(uint cmd, uint arg, out uint result)
         {
+            result = 0;
             GetPsmuAddrs(out uint cmdAddr, out uint rspAddr, out uint argAddr);
             if (cmdAddr == 0) return SmuStatus.Failed;
-            return MailboxRaw(cmdAddr, rspAddr, argAddr, cmd, new[] { arg }, out _);
+            SmuStatus status = MailboxRaw(cmdAddr, rspAddr, argAddr, cmd, new[] { arg }, out uint[] response);
+            result = response[0];
+            return status;
         }
 
         private SmuStatus MailboxRaw(uint cmdAddr, uint rspAddr, uint argAddr, uint cmd, uint[] args, out uint[] response)

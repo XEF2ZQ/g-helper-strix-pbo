@@ -16,6 +16,7 @@ namespace GHelper.Mode
         private int _cpuUV = 0;
         private int _igpuUV = 0;
         private int _cpuTemp = CpuInfo.DefaultTemp;
+        private int? _pboScalar = null;
         private bool _ryzenPower = false;
 
         private static RyzenSmuService? _smu;
@@ -43,6 +44,8 @@ namespace GHelper.Mode
 
         public static bool IsPawnAvailable()  => GetSmu() != null;
         public static bool IsPawnInstalled()   => RyzenSmuService.IsPawnInstalled();
+        public static bool IsPBOSupported()    => CpuInfo.IsAMD && (GetSmu()?.IsPboSupported() ?? CpuInfo.IsSupportedPBO());
+        public static string FormatPBO(int scalar) => $"{scalar / 100f:0.0#}x";
 
         static System.Timers.Timer? reapplyTimer;
         static System.Timers.Timer modeToggleTimer = default!;
@@ -523,6 +526,30 @@ namespace GHelper.Mode
             }
         }
 
+        public string? SetPBO(int scalar)
+        {
+            if (!IsPBOSupported()) return null;
+
+            var smu = GetSmu();
+            if (smu == null) return null;
+
+            scalar = Math.Clamp(scalar, CpuInfo.DefaultPBO, CpuInfo.MaxPBO);
+            SmuStatus status = smu.SetPboScalar(scalar, out int? active);
+            _pboScalar = active;
+
+            string result = $"PBO Scalar {FormatPBO(scalar)}: {status}";
+            if (active != scalar) result += active.HasValue ? $" (SMU kept {FormatPBO(active.Value)})" : " (no readback)";
+            Logger.WriteLine(result);
+            return result;
+        }
+
+        private void ResetPBO()
+        {
+            // The scalar survives an app restart, so ask the SMU when this session hasn't set it
+            _pboScalar ??= GetSmu()?.GetPboScalar();
+            if (_pboScalar > CpuInfo.DefaultPBO) SetPBO(CpuInfo.DefaultPBO);
+        }
+
         public string SetRyzen(bool launchAsAdmin = false)
         {
             if (!ProcessHelper.IsUserAdministrator())
@@ -573,6 +600,9 @@ namespace GHelper.Mode
                     lines.AppendLine($"iGPU UV {igpuUV}: {s}");
                 }
 
+                string? pboResult = SetPBO(AppConfig.GetMode("pbo_scalar", CpuInfo.DefaultPBO));
+                if (pboResult is not null) lines.AppendLine(pboResult);
+
                 SmuStatus? tempStatus = SetCPUTemp(cpuTemp, true);
                 if (tempStatus.HasValue) lines.AppendLine($"CPU Temp {cpuTemp}°C: {tempStatus}");
             }
@@ -598,6 +628,8 @@ namespace GHelper.Mode
                 string line = $"SPL: {lim.Stapm:F1}W | sPPT {lim.Slow:F1}W | fPPT {lim.Fast:F1}W";
                 if (lim.ApuSlow.HasValue) line += $" | APU {lim.ApuSlow.Value:F1}W";
                 line += $", Temp: {lim.TctlTemp:F0}°C";
+                int? pbo = smu.GetPboScalar();
+                if (pbo.HasValue) line += $", PBO: {FormatPBO(pbo.Value)}";
                 Logger.WriteLine("Ryzen Limits: " + line);
                 return line;
             }
@@ -612,6 +644,7 @@ namespace GHelper.Mode
         {
             if (_cpuUV != 0) SetUV(0);
             if (_igpuUV != 0) SetUViGPU(0);
+            ResetPBO();
             if (_cpuTemp != CpuInfo.DefaultTemp) SetCPUTemp(CpuInfo.DefaultTemp, true);
             SetReapplyEnabled(false);
         }

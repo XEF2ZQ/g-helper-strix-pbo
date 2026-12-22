@@ -1125,6 +1125,33 @@ namespace GHelper.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Precision Boost Overdrive.
+        /// </summary>
+        internal static string PBO {
+            get {
+                return ResourceManager.GetString("PBO", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to PBO Scalar.
+        /// </summary>
+        internal static string PBOScalar {
+            get {
+                return ResourceManager.GetString("PBOScalar", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raises the reliability (FIT) limit so the CPU can hold higher boost voltage and clocks. 1.0x is AMD default. Higher values mean more heat and faster silicon aging..
+        /// </summary>
+        internal static string PBOTooltip {
+            get {
+                return ResourceManager.GetString("PBOTooltip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Fan.
         /// </summary>
         internal static string FanSpeed {

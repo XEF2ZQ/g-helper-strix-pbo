@@ -12,6 +12,8 @@ namespace GHelper
 {
     public partial class Fans : RForm
     {
+        const int PBOStep = 50; // slider step in hundredths, 0.5x
+
 
         int curIndex = -1;
         DataPoint? curPoint = null;
@@ -71,6 +73,9 @@ namespace GHelper
             labelGPUPowerTitle.Text = Properties.Strings.GPUPower;
 
             labelRisky.Text = Properties.Strings.UndervoltingRisky;
+            labelTitlePBO.Text = Properties.Strings.PBO;
+            labelLeftPBO.Text = Properties.Strings.PBOScalar;
+            new ToolTip().SetToolTip(trackPBO, Properties.Strings.PBOTooltip);
             buttonApplyAdvanced.Text = Properties.Strings.Apply;
             checkApplyUV.Text = Properties.Strings.AutoApply;
 
@@ -248,6 +253,9 @@ namespace GHelper
             trackUViGPU.Minimum = CpuInfo.MinIGPUUV;
             trackUViGPU.Maximum = CpuInfo.MaxIGPUUV;
 
+            trackPBO.Minimum = CpuInfo.DefaultPBO / PBOStep;
+            trackPBO.Maximum = CpuInfo.MaxPBO / PBOStep;
+
             trackTemp.Minimum = CpuInfo.MinTemp;
             trackTemp.Maximum = CpuInfo.DefaultTemp;
 
@@ -277,6 +285,7 @@ namespace GHelper
 
             trackUV.Scroll += TrackUV_Scroll;
             trackUViGPU.Scroll += TrackUV_Scroll;
+            trackPBO.Scroll += TrackUV_Scroll;
             trackTemp.Scroll += TrackUV_Scroll;
 
             buttonApplyAdvanced.Click += ButtonApplyAdvanced_Click;
@@ -311,6 +320,7 @@ namespace GHelper
 
             trackUV.AccessibleName = labelLeftUV.Text;
             trackUViGPU.AccessibleName = labelLeftUViGPU.Text;
+            trackPBO.AccessibleName = labelLeftPBO.Text;
             trackTemp.AccessibleName = labelLeftTemp.Text;
             trackGPUCore.AccessibleName = labelGPUCoreTitle.Text;
             trackGPUMemory.AccessibleName = labelGPUMemoryTitle.Text;
@@ -472,6 +482,7 @@ namespace GHelper
 
             trackUV.Value = cpuUV;
             trackUViGPU.Value = igpuUV;
+            trackPBO.Value = Math.Clamp(AppConfig.GetMode("pbo_scalar", CpuInfo.DefaultPBO) / PBOStep, trackPBO.Minimum, trackPBO.Maximum);
             trackTemp.Value = temp;
 
             VisualiseAdvanced();
@@ -494,10 +505,14 @@ namespace GHelper
                 labelRisky.Visible         = CpuInfo.IsSupportedUV();
                 panelUV.Visible            = CpuInfo.IsSupportedUV();
                 panelUViGPU.Visible        = CpuInfo.IsSupportedUViGPU();
+                bool pbo = ModeControl.IsPBOSupported();
+                panelTitlePBO.Visible      = pbo;
+                panelPBO.Visible           = pbo;
             }
 
             labelUV.Text     = trackUV.Value.ToString();
             labelUViGPU.Text = trackUViGPU.Value.ToString();
+            labelPBO.Text    = ModeControl.FormatPBO(trackPBO.Value * PBOStep);
 
             labelTemp.Text = (trackTemp.Value < CpuInfo.DefaultTemp) ? TempHelper.FormatTemp(trackTemp.Value) : "Default";
         }
@@ -512,6 +527,7 @@ namespace GHelper
             AppConfig.SetMode("cpu_temp", trackTemp.Value);
             AppConfig.SetMode("cpu_uv", trackUV.Value);
             AppConfig.SetMode("igpu_uv", trackUViGPU.Value);
+            AppConfig.SetMode("pbo_scalar", trackPBO.Value * PBOStep);
         }
 
 
@@ -1343,6 +1359,7 @@ namespace GHelper
 
             trackUV.Value = CpuInfo.MaxCPUUV;
             trackUViGPU.Value = CpuInfo.MaxIGPUUV;
+            trackPBO.Value = trackPBO.Minimum;
             trackTemp.Value = CpuInfo.DefaultTemp;
 
             trackCrossLoad.Value = AsusACPI.MaxCrossLoad;
@@ -1352,6 +1369,7 @@ namespace GHelper
 
             AdvancedScroll();
             AppConfig.RemoveMode("cpu_temp");
+            AppConfig.RemoveMode("pbo_scalar");
 
             modeControl.ResetPerformanceMode();
 
