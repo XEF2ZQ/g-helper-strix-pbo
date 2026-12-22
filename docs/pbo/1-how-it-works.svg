@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Capability check, set, FIT limit, readback, report">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset="0.62" stop-color="#161b2e"/><stop offset="1" stop-color="#4a1414"/></linearGradient><linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#C0504D"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a5c"/></marker></defs>
+<rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+<text x="56" y="52" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="24" fill="#ffffff" font-weight="700" text-anchor="start">A write only counts once the SMU reads it back</text>
+<text x="56" y="78" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" font-weight="normal" text-anchor="start">The SMU answers OK even when it clamps or ignores the value</text>
+<rect x="56" y="112" width="200" height="124" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="74" y="154" font-family="Consolas, Menlo, monospace" font-size="28" fill="#ffb86b" font-weight="700" text-anchor="start">0x82</text>
+<text x="74" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Allowed?</text>
+<text x="74" y="211" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#c9d1e3" font-weight="normal" text-anchor="start">capability bit 2</text>
+<path d="M258 174H276" stroke="#ff9a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="278" y="112" width="200" height="124" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="296" y="154" font-family="Consolas, Menlo, monospace" font-size="28" fill="#ffb86b" font-weight="700" text-anchor="start">0x3E</text>
+<text x="296" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Set scalar</text>
+<text x="296" y="211" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#c9d1e3" font-weight="normal" text-anchor="start">argument = scalar × 100</text>
+<path d="M480 174H498" stroke="#ff9a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="500" y="112" width="200" height="124" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="518" y="154" font-family="Consolas, Menlo, monospace" font-size="28" fill="#7fb2ff" font-weight="700" text-anchor="start">FIT</text>
+<text x="518" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Reliability limit</text>
+<text x="518" y="211" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#c9d1e3" font-weight="normal" text-anchor="start">limit[cores] × scalar</text>
+<path d="M702 174H720" stroke="#ff9a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="722" y="112" width="200" height="124" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ff9a5c" stroke-opacity="0.8"/>
+<text x="740" y="154" font-family="Consolas, Menlo, monospace" font-size="28" fill="#ffb86b" font-weight="700" text-anchor="start">0x0F</text>
+<text x="740" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Read back</text>
+<text x="740" y="211" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#c9d1e3" font-weight="normal" text-anchor="start">IEEE-754 float</text>
+<path d="M924 174H942" stroke="#ff9a5c" stroke-width="2" marker-end="url(#a)"/>
+<rect x="944" y="112" width="200" height="124" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="962" y="154" font-family="Consolas, Menlo, monospace" font-size="28" fill="#7fb2ff" font-weight="700" text-anchor="start">UI</text>
+<text x="962" y="186" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Report</text>
+<text x="962" y="211" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#c9d1e3" font-weight="normal" text-anchor="start">OK, or Failed + kept value</text>
+<text x="56" y="274" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#8b98b5" font-weight="normal" text-anchor="start">0x82, 0x3E and 0x0F are PSMU mailbox commands. FIT is the firmware controller that caps boost voltage for silicon lifetime.</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="416" viewBox="0 0 1200 416" role="img" aria-label="G-Helper PBO for Strix Point">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b0f17"/><stop offset="0.62" stop-color="#161b2e"/><stop offset="1" stop-color="#4a1414"/></linearGradient><linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#C0504D"/><stop offset="1" stop-color="#ff9a5c"/></linearGradient><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff9a5c"/></marker></defs>
+<rect width="1200" height="416" rx="18" fill="url(#bg)"/>
+<rect x="56" y="58" width="6" height="96" rx="3" fill="url(#bar)"/>
+<text x="80" y="74" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="13" fill="#8b98b5" font-weight="600" text-anchor="start">AMD RYZEN AI 9 HX 370  ·  STRIX POINT  ·  SMU FIRMWARE B.5D.B.0</text>
+<text x="78" y="124" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="50"><tspan fill="#ffffff" font-weight="800">G-Helper</tspan><tspan fill="#c9d1e3" font-weight="300" dx="14">PBO for Strix Point</tspan></text>
+<text x="80" y="154" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="17" fill="#c9d1e3" font-weight="normal" text-anchor="start">PBO scalar slider  ·  corrected per-core Curve Optimizer  ·  every write read back from the SMU</text>
+<rect x="56" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="76" y="248" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#5ee08a" font-weight="800" text-anchor="start">1–4×</text>
+<text x="76" y="276" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">PBO scalar range</text>
+<text x="76" y="297" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" font-weight="normal" text-anchor="start">0.5× steps, saved per mode</text>
+<text x="76" y="323" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" font-weight="normal" text-anchor="start">chip clamps at 4.00×</text>
+<rect x="332" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="352" y="248" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#7fb2ff" font-weight="800" text-anchor="start">3</text>
+<text x="352" y="276" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">SMU commands decoded</text>
+<text x="352" y="297" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" font-weight="normal" text-anchor="start">set · get · capability</text>
+<text x="352" y="323" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" font-weight="normal" text-anchor="start">from the SMU firmware</text>
+<rect x="608" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="628" y="248" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#5ee08a" font-weight="800" text-anchor="start">12 / 12</text>
+<text x="628" y="276" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">cores addressed</text>
+<text x="628" y="297" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" font-weight="normal" text-anchor="start">per-core Curve Optimizer</text>
+<text x="628" y="323" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" font-weight="normal" text-anchor="start">4 Zen 5 + 8 Zen 5c</text>
+<rect x="884" y="190" width="256" height="150" rx="12" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12"/>
+<text x="904" y="248" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="44" fill="#ffb86b" font-weight="800" text-anchor="start">±0%</text>
+<text x="904" y="276" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">clock change, 1× vs 4×</text>
+<text x="904" y="297" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14" fill="#c9d1e3" font-weight="normal" text-anchor="start">single-core and all-core</text>
+<text x="904" y="323" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#8b98b5" font-weight="normal" text-anchor="start">65 W Turbo, undervolted</text>
+<text x="56" y="384" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="14.5"><tspan fill="#ffffff" font-weight="700">Verdict:</tspan><tspan fill="#c9d1e3" dx="8">the control works and is verified on hardware. It bought no clock speed in the two loads measured here.</tspan></text>
+</svg>
