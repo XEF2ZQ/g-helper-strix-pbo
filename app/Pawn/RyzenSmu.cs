@@ -176,8 +176,12 @@ namespace PawnIO
 
         public SmuStatus SetCoPer(int core, int value)
         {
-            // UXTU: ((ccd << 8 | core) << 20) | (offset & 0xFFFF); ccd bits only on DragonRange
-            uint sel = Family == CpuFamily.Raphael ? (uint)(core / 8 << 8 | core % 8) : (uint)core;
+            // UXTU: ((ccd << 8 | core) << 20) | (offset & 0xFFFF)
+            // StrixPoint: CCX0 holds the 4 Zen 5 cores in slots 0,2,4,6 and CCX1 the 8 Zen 5c cores in slots 0-7
+            // (verified on HX 370, SMU 93.11.0)
+            uint sel = _cpu == CpuCodeName.StrixPoint ? (uint)(core < 4 ? core * 2 : 0x100 + (core - 4))
+                     : Family == CpuFamily.Raphael    ? (uint)(core / 8 << 8 | core % 8)
+                     : (uint)core;
             uint v = sel << 20 | ((uint)value & 0xFFFF);
             return Family switch
             {
